@@ -3,6 +3,8 @@
 # cd to project root
 while [ ! -d .git -a `pwd` != "/" ]; do cd ..; done
 
+node cr35_probe.js || true
+
 # strictly solhint system code
 git ls-files | egrep 'contracts/.*\.sol' | \
     xargs yarn exec solhint || exit $?
